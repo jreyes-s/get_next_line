@@ -6,7 +6,7 @@
 /*   By: jreyes-s <jreyes-s@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/18 16:22:04 by jreyes-s          #+#    #+#             */
-/*   Updated: 2026/03/31 00:25:35 by jreyes-s         ###   ########.fr       */
+/*   Updated: 2026/04/12 22:01:16 by jreyes-s         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,8 +48,7 @@ char	*ft_strjoin(char *stash, char *buf)
 		j++;
 	}
 	res[i + j] = '\0';
-	free(stash);
-	return (res);
+	return (free(stash), res);
 }
 
 char	*ft_extract_line(char *stash)
@@ -58,9 +57,9 @@ char	*ft_extract_line(char *stash)
 	size_t	i;
 	size_t	j;
 
-	i = 0;
 	if (!stash || stash[0] == '\0')
 		return (NULL);
+	i = 0;
 	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (stash[i] == '\n')
